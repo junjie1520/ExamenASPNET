@@ -26,10 +26,6 @@ public class CanalService
             return new NotFoundObjectResult($"Canal amb id {id} no existeix");
         }
 
-        if (c.Emissions.Count() == 0)
-        {
-            return new BadRequestObjectResult($"El canal no té emissions");
-        }
         return new OkObjectResult(c.Emissions.OrderByDescending(e => e.DataInici));
     }
     
