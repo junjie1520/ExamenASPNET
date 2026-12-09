@@ -76,7 +76,7 @@ public class EmissioService
         }
 
         e.EnDirecte = false;
-        e.Espectadors = espectadors;
+        e.Espectadors += espectadors;
         e.Canal.Seguidors += espectadors / 10;
         await db.SaveChangesAsync();
         return new OkObjectResult($"Seguidors del canal {e.Canal.Nom} = {e.Canal.Seguidors}");
